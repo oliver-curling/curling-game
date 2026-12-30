@@ -1,5 +1,9 @@
 # Curling Clash · 冰壶大作战
 
+[![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/oliver-curling/curling-game/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/oliver-curling/curling-game/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+
 make.fun 比赛「Make the best curling game」参赛作品。
 原创、完整的俯视冰壶游戏，单文件静态页面，离线运行、零网络请求，桌面浏览器键盘+鼠标操作，中英双语界面。
 
@@ -25,25 +29,28 @@ make.fun 比赛「Make the best curling game」参赛作品。
 
 ```
 .
-├── main.ts            # 打包入口（Node 22）：拷 game/ 与 screenshots/ 到 /output，生成 dossier.json
-├── LICENSE            # MIT
+├── main.ts            # 打包入口（Node 22）：拷 game/ 与 screenshots/ 到 /output，buildDossier 生成 dossier.json
+├── STRATEGY.md        # 策略/设计/操作说明（英文）
 ├── README.md
+├── serve.ts           # 本地静态服务器（node serve.ts → http://localhost:8080）
+├── shots.json         # 截图场景清单（?shot=play|start|end）
+├── .makefun/owner.json# 钱包 claim 文件
 ├── game/
 │   └── index.html     # 游戏本体（单文件，内联 CSS/JS，零外部资源）
 ├── screenshots/       # 真实游戏截图（第一张为封面）
 └── vendor/
-    └── README.md      # 占位：提交前放入 kit 的 vendor/makefun-game.ts（原样保留）
+    └── makefun-game.ts# kit 库文件（原样保留，勿改）
 ```
 
 本地运行游戏：直接用桌面 Chrome 打开 `game/index.html`。
-本地校验打包：`OUTPUT_DIR=/tmp/out node --experimental-strip-types main.ts`（Node 22.18+ 可直接 `node main.ts`）。
+本地校验打包：`mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`（Node 22.18+）。
 
 ## 提交清单（make.fun）
 
 - [x] `game/index.html` 桌面 Chrome 直接可玩，全部资源在 game/ 内，≤993 文件 / ≤48MiB，index.html ≤1MiB
-- [x] OSI 开源许可证（MIT）
 - [x] 根目录 `main.ts`：拷 `game/`、`screenshots/` 到 `/output` 并生成 `dossier.json`
-- [ ] `vendor/makefun-game.ts`：提交前从比赛页下载 kit 后原样放入（见 `vendor/README.md`）
+- [x] `vendor/makefun-game.ts`：kit 原样放入（sha256 与 kit 一致）
+- [x] `STRATEGY.md` + `.makefun/owner.json`（钱包 claim）
 - [ ] `screenshots/` 3–4 张真实截图：PNG/JPEG，每张 ≤256KiB，长边 ≤1280、短边 ≥480，第一张为封面，不得修图/拼接
 - [ ] 公开 GitHub 仓库（开赛后创建）或源码包
 - [ ] **AI 会话记录（必填）**：构建本作品的 agent 会话记录，会话须在开赛后开始——由主流程附上
