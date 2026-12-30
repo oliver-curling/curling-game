@@ -846,9 +846,62 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+/* ---------- 截图场景 Screenshot scenes (?shot=play|start|end&seed=1) ---------- */
+// Deterministic scenes for screenshots/ (see shots.json): each sets the game's
+// own state and lets the normal render loop draw it — a real render, no mock-up.
+function shotStone(team, x, y) {
+  return { x, y, vx: 0, vy: 0, team, active: true, angle: 0.6, spin: 0,
+           curl: 0.3, trail: [], justThrown: false, contact: true,
+           id: team + x + "-" + y };
+}
+function setupShot(name) {
+  S.mode = "2p";
+  if (name === "play") {
+    // Mid-game: both teams in the house, Red sweeping a draw toward the button.
+    S.end = 3; S.hammer = "red"; S.throwIndex = 5;
+    S.scores = [[2, 0], [0, 1], [null, null], [null, null]];
+    S.stones = [
+      shotStone("red", 1002, 332), shotStone("blue", 1038, 368),
+      shotStone("red", 962, 392), shotStone("blue", 905, 300),
+      shotStone("red", 1085, 318)
+    ];
+    const st = shotStone("red", 640, 316);
+    st.vx = 250; st.vy = -14; st.spin = 0.8; st.justThrown = true;
+    st.trail = Array.from({ length: 40 }, (_, i) => ({ x: 640 - i * 7, y: 316 + i * 0.4 }));
+    S.stones.push(st); S.current = st;
+    S.phase = "moving"; S.spaceHeld = true; S.sweepEnergy = 72;
+    S.mouse = { x: HOUSE.x, y: CENTER_Y - 24 };
+    S.overlay = null;
+    setMessage("第 3 局激战中，红队握后手，刷冰把壶送向营垒中心。",
+               "End 3 — Red holds the hammer and sweeps the draw home.");
+  } else if (name === "end") {
+    S.end = 2; S.hammer = "red"; S.throwIndex = 8;
+    S.scores = [[2, 0], [0, 2], [null, null], [null, null]];
+    S.stones = [
+      shotStone("blue", 1008, 338), shotStone("blue", 1046, 372),
+      shotStone("red", 968, 300), shotStone("red", 1102, 402),
+      shotStone("blue", 930, 418), shotStone("red", 1064, 282)
+    ];
+    S.current = null; S.phase = "endScored";
+    S.overlay = { title: "蓝队 +2 · Blue scores 2",
+                  sub: "总比分 2 : 2 · 下一局红队握后手 🔨" };
+    setMessage("第 2 局结束，蓝队靠后手拿下 2 分。",
+               "End 2 done — Blue uses the hammer for 2.");
+    $("nextBtn").disabled = false;
+  } else {
+    // start: opening aim of the match (state from startMatch, aim at button).
+    S.mode = "ai";
+    S.aimAngle = -0.02; S.curl = 0.35;
+    S.mouse = { x: HOUSE.x, y: CENTER_Y - 18 };
+  }
+  refreshHUD(); refreshCurlLabel();
+}
+
 /* ---------- 启动 Boot ---------- */
 refreshCurlLabel();
 startMatch();
+const shotParam = new URLSearchParams(location.search).get("shot");
+if (shotParam) setupShot(shotParam);
 requestAnimationFrame(frame);
 </script>
 </body>
