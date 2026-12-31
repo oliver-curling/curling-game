@@ -1,4 +1,4 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
+// main.ts — make.fun 参赛打包入口（Node 22+，TypeScript 类型剥离直接运行）
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
